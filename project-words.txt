@@ -26,6 +26,7 @@ Bhatt
 Blockquotes
 blockquotes
 Bokmål
+bunfig
 bunx
 BYOLLM
 caabernathy
@@ -42,6 +43,8 @@ codegen
 codesandbox
 commonmark
 contravariance
+cooldown
+cooldowns
 corejs
 Couriol
 creativecommons
@@ -207,9 +210,11 @@ osascript
 Outerbounds
 outerbounds
 overrideable
+oxfmt
 ozaki
 ozakione
 O’Shannessy
+paas
 Pagefind
 pagefind
 Palenight
@@ -297,12 +302,14 @@ sluggify
 Smoosh
 Solana
 solana
+someexpression
 spâce
 stackblitz
 stackoverflow
 Stormkit
 Strikethrough
 strikethroughs
+Subdeps
 sublabel
 sublicensable
 sublist
@@ -325,6 +332,7 @@ Teik
 Therox
 thisweekinreact
 toplevel
+toposort
 Transifex
 transpiles
 Treeified
@@ -362,6 +370,8 @@ webfactory
 webpackbar
 webstorm
 Wolcott
+Worktree
+worktree
 Xplorer
 XSOAR
 Yacop

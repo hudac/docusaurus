@@ -33,6 +33,9 @@ import type {Options as BlogOptions} from '@docusaurus/plugin-content-blog';
 import type {Options as PageOptions} from '@docusaurus/plugin-content-pages';
 import type {Options as IdealImageOptions} from '@docusaurus/plugin-ideal-image';
 import type {Options as ClientRedirectsOptions} from '@docusaurus/plugin-client-redirects';
+import type {ThemeConfig as LiveCodeBlockThemeConfig} from '@docusaurus/theme-live-codeblock';
+
+type ThemeConfig = Preset.ThemeConfig & LiveCodeBlockThemeConfig;
 
 const ArchivedVersionsDropdownItems = Object.entries(VersionsArchived).splice(
   0,
@@ -176,7 +179,7 @@ export default async function createConfigAsync() {
     url: 'https://docusaurus.io',
     future: {
       v4: !isSlower, // Not accurate, but good enough
-      experimental_faster: isSlower
+      faster: isSlower
         ? false
         : {
             // Verbose object: easier to independently test single attributes
@@ -190,9 +193,6 @@ export default async function createConfigAsync() {
             ssgWorkerThreads: true,
             gitEagerVcs: true,
           },
-      experimental_storage: {
-        namespace: true,
-      },
       experimental_vcs: vcs,
       experimental_router: router,
     },
@@ -222,10 +222,10 @@ export default async function createConfigAsync() {
           ? // Deploy preview and branch deploys: keep them fast!
             [defaultLocale]
           : isI18nStaging
-          ? // Staging locales: https://docusaurus-i18n-staging.netlify.app/
-            [defaultLocale, 'ja']
-          : // Production locales
-            [defaultLocale, 'fr', 'pt-BR', 'ko', 'zh-CN'],
+            ? // Staging locales: https://docusaurus-i18n-staging.netlify.app/
+              [defaultLocale, 'ja']
+            : // Production locales
+              [defaultLocale, 'fr', 'pt-BR', 'ko', 'zh-CN'],
     },
     markdown: {
       format: 'detect',
@@ -234,7 +234,9 @@ export default async function createConfigAsync() {
         onBrokenMarkdownLinks: 'warn',
       },
       mdx1Compat: {
-        // comments: false,
+        // Needed for us until Crowdin improves support
+        // See https://github.com/facebook/docusaurus/pull/11847#issuecomment-4183213345
+        admonitions: true,
       },
       remarkRehypeOptions: {
         footnoteLabel: getLocalizedConfigValue('remarkRehypeOptions_footnotes'),
@@ -901,6 +903,6 @@ export default async function createConfigAsync() {
         },
         copyright: `Copyright © ${new Date().getFullYear()} Meta Platforms, Inc. Built with Docusaurus.`,
       },
-    } satisfies Preset.ThemeConfig,
+    } satisfies ThemeConfig,
   } satisfies Config;
 }
